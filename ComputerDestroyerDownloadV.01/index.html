@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Home Proxy</title>
+    <style>
+        body {background: #000; color: rgb(176, 176, 176); text-align: center; font-family: sans-serif; }
+        #troll { cursor: pointer; width: 300px; transition: transform 0.1s; }
+        #troll:active { transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <h1>CLICK TO START PROXIE</h1>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNZjdxPY23YRyCmjqaKLkWTDllwakxUi9PCw&s" id="troll" onclick="startPrank()">
+
+    <script>
+        let windows = [];
+        const url = "popup.html";
+
+        function startPrank() {
+            new Audio("Rick.mp3").play();
+    
+            const dl = document.createElement("a");
+            dl.href = "Rick.mp3";
+            dl.download = "Rick.mp3";
+            document.body.appendChild(dl);
+            dl.click();
+            document.body.removeChild(dl);
+            
+            for(let i=0; i<50; i++) history.pushState(null, "", "?q=" +Math.random());
+
+            spawn(2);
+
+            setInterval(() => {
+                if (windows.length > 0) {
+                    for (let i = windows.length -1; i >= 0; i--) {
+                        if (!windows[i] || windows[i].closed) {
+                            windows.splice(i, 1);
+                            spawn(2);
+                        }
+                    }
+                }
+            }, 500);
+
+            window.onclick = () => { 
+                spawn(1); 
+            };
+
+            window.onkeydown = (e) => { spawn(2); };
+
+            window.onbeforeunload = () => true;
+
+        }
+         
+    
+
+        function spawn(count) {
+            if (windows.length > 20) return;
+            
+            for(let i=0; i<count; i++) {
+                setTimeout(() => {
+                    let name = "win_" +Math.random().toString(36).substring(7);
+                    let x = Math.random() * (screen.width - 300);
+                    let y = Math.random() * (screen.height - 300);
+                    let features = `width=300,height=300,left=${x},top=${y}, menubar=no,status=no,toolbar=no`;
+
+                    let win = window.open(url, name, features);
+                    if(win) windows.push(win);
+                }, i * 300);
+            }
+        }
+
+        window.addEventListener("message", (event) => {
+            if (event.data === "spawn") {
+                spawn(1);
+            }
+        });
+    </script>
+</body>
+</html>

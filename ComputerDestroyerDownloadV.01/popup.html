@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AHAHAHAHAHA</title>
+    <style>body { margin: 0; overflow: hidden; background: red; }</style>
+</head>
+<body>
+    <img src="https://media.tenor.com/x8v1oNUOmg4AAAAM/rickroll-roll.gif" width="100%">
+    <script>
+        let vx =(Math.random() > 0.5 ? 5 : -5);
+        let vy = (Math.random() > 0.5 ? 5 : -5);
+    
+    setInterval(() => {
+        const curX = window.screenX;
+        const curY = window.screenY;
+
+        if (curX <= 0 || curX +300 >= screen.availWidth) {
+            vx *= -1;
+            window.moveBy(vx *5, (Math.random() - 0.5) * 20);
+        }
+        if (curY <= 0 || curY + 300 >= screen.availHeight) {
+            vy *= -1;
+            window.moveBy((Math.random() - 0.5) * 20, vy *5);
+        }
+
+        window.moveBy(vx, vy);
+    }, 25);
+
+    window.onclick = () => {
+        if (window.opener && !window.opener.closed) {
+            window.opener.postMessage("spawn", "*");
+        }
+    }
+
+    window.onload = () => {
+        setTimeout(() => {
+            if (window.opener) {
+            window.opener.postMessage("spawn", "*");
+            }
+        }, 2000);
+    };
+
+    window.unload = () => {
+        if (window.opener) {
+            window.opener.postMessage("spawn", "*");
+        }
+    };
+    </script>
+</body>
+</html>
